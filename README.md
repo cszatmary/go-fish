@@ -6,10 +6,10 @@ go-fish is intended to be used with Go projects. However, it can theoretically b
 
 ## Installation
 
-The recommended way to install go-fish is with [shed](https://github.com/cszatmary/shed).
+Add go-fish as a tool dependency of your module (requires Go 1.24 or later):
 
 ```
-shed get github.com/cszatmary/go-fish
+go get -tool github.com/cszatmary/go-fish
 ```
 
 ## Usage
@@ -17,7 +17,7 @@ shed get github.com/cszatmary/go-fish
 Install hooks:
 
 ```
-shed run go-fish install
+go tool go-fish install
 ```
 
 This will create a `.hooks` folder in the root of your repository.
@@ -25,7 +25,7 @@ This will create a `.hooks` folder in the root of your repository.
 Adding a hook:
 
 ```
-shed run go-fish create pre-commit
+go tool go-fish create pre-commit
 ```
 
 This will create a `.hooks/pre-commit` script. Edit this as desired to configure the hook.
@@ -33,7 +33,7 @@ This will create a `.hooks/pre-commit` script. Edit this as desired to configure
 Uninstall hooks:
 
 ```
-shed run go-fish uninstall
+go tool go-fish uninstall
 ```
 
 ## How it works
@@ -43,7 +43,7 @@ This allows Git hooks to be managed within the repository.
 
 ## License
 
-dot is available under the [MIT License](LICENSE).
+go-fish is available under the [MIT License](LICENSE).
 
 ## Contributing
 

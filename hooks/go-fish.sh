@@ -6,7 +6,8 @@ if [ -z "$gofish_skip_init" ]; then
     fi
   }
 
-  readonly hook_name="$(basename "$0")"
+  hook_name="$(basename "$0")"
+  readonly hook_name
   debug "running $hook_name hook..."
 
   if [ -n "$GOFISH_SKIP" ]; then
@@ -14,7 +15,8 @@ if [ -z "$gofish_skip_init" ]; then
     exit 0
   fi
 
-  export readonly gofish_skip_init=1
+  readonly gofish_skip_init=1
+  export gofish_skip_init
   sh -e "$0" "$@"
   code="$?"
 
