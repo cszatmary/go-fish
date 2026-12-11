@@ -1,6 +1,5 @@
 .DEFAULT_GOAL = build
 GOFISH = go run main.go
-TOOL = go tool -modfile=tools.mod
 COVERPKGS = ./...
 
 # Absolutely awesome: http://marmelab.com/blog/2016/02/29/auto-documented-makefile.html
@@ -23,11 +22,12 @@ clean: ## Clean all build artifacts
 .PHONY: clean
 
 fmt: ## Format all go files
-	@$(TOOL) golangci-lint fmt ./...
+	@gofmt -w .
 .PHONY: fmt
 
-lint: ## Lint go files and check formatting
-	@$(TOOL) golangci-lint run ./...
+lint: ## Vet go files and check formatting
+	@go vet ./...
+	@files="$$(gofmt -l .)"; if [ -n "$$files" ]; then printf "Unformatted files:\n%s\n" "$$files"; exit 1; fi
 .PHONY: lint
 
 # Run tests and collect coverage data

@@ -16,7 +16,7 @@ jobs:
       - uses: actions/setup-go@v7
         with:
           go-version: stable
-          cache-dependency-path: tools.sum
+          cache: false
       - name: Lint
         run: make lint
       - name: Build
